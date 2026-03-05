@@ -4,6 +4,8 @@ One of the goals of this project is to explore how AI agents can participate in 
 
 To answer this, a controlled benchmark was run using a simple combat scenario. A single goblin acting against a player character was evaluated across three OpenAI models. The prompt, board state, and statblock were identical for every run. The transmitted payload was approximately **1356 bytes**, corresponding to roughly **556–558 input tokens**.
 
+![alt](url)
+
 ## Benchmark Prompt
 
 The following prompt was used for all three model evaluations:
@@ -128,19 +130,3 @@ Based on these results, the system now adopts the following model usage strategy
 * **gpt-5** — reserved for complex strategic reasoning, encounter planning, or narrative AI
 
 This approach keeps gameplay responsive while maintaining flexibility for more sophisticated AI tasks elsewhere in the system.
-
-## Next Steps
-
-With the core AI turn loop functioning reliably and economically, the next development focus will shift toward expanding gameplay capabilities and further optimizing the AI pipeline.
-
-Upcoming work includes:
-
-* initiative tracking and automated turn order
-* environmental obstacles and line-of-sight rules
-* prompt compression to reduce token usage
-* hybrid AI decision pipelines for sub-second turn latency
-* persistent encounter state and replay logging
-
-The experiment answered the initial question clearly:
-
-**Moving a goblin with AI is not only possible—it’s remarkably cheap.**
