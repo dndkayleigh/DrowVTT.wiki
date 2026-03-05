@@ -4,7 +4,7 @@ One of the goals of this project is to explore how AI agents can participate in 
 
 To answer this, a controlled benchmark was run using a simple combat scenario. A single goblin acting against a player character was evaluated across three OpenAI models. The prompt, board state, and statblock were identical for every run. The transmitted payload was approximately **1356 bytes**, corresponding to roughly **556–558 input tokens**.
 
-![alt](url)
+<img width="1137" height="845" alt="Screenshot 2026-03-05 133932" src="https://github.com/user-attachments/assets/2ebd9a44-7a0f-4af2-af93-925981a4629f" />
 
 ## Benchmark Prompt
 
