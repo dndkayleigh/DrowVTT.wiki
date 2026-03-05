@@ -1,7 +1,6 @@
 <html><body>
 <!--StartFragment--><html><head></head><body><h1>DevLog: How Much Does It Cost to Move a Goblin?</h1><p>One of the goals of this project is to explore how AI agents can participate in tabletop combat encounters in real time. After implementing the full AI turn pipeline—board state export, backend orchestration, model decision-making, and automatic application of moves—the next question naturally emerged:</p><p><strong>How much does it actually cost to let an AI move a goblin?</strong></p><p>To answer this, a controlled benchmark was run using a simple combat scenario. A single goblin acting against a player character was evaluated across three OpenAI models. The prompt, board state, and statblock were identical for every run. The transmitted payload was approximately <strong>1356 bytes</strong>, corresponding to roughly <strong>556–558 input tokens</strong>.</p><p>The models evaluated were:</p><ul><li><p><strong>gpt-4.1-mini</strong></p></li><li><p><strong>gpt-4.1</strong></p></li><li><p><strong>gpt-5</strong></p></li></ul><p>Each model was asked to decide the goblin’s tactical move and return a JSON response containing the movement and action.</p><h2>Benchmark Results</h2>
 ## Benchmark Results
-
 | Model | Input Tokens | Output Tokens | Latency | Input Cost | Output Cost | Total Cost |
 |------|--------------|---------------|--------|-----------|-------------|------------|
 | gpt-4.1-mini | 558 | 48 | 1.58 s | $0.000391 | $0.000134 | **$0.000525** |
