@@ -56,4 +56,47 @@ The majority of the 36-second latency was spent generating this long response.
 
 ## What This Means for AI-Driven Combat
 
-These results highlight an important architectural insight: the VTT system itself introduces almost no overhead. Board state serialization, network transmissio
+These results highlight an important architectural insight: the VTT system itself introduces almost no overhead. Board state serialization, network transmission, and backend parsing all complete in effectively negligible time.
+
+The dominant factors controlling both **latency and cost** are:
+
+* model choice
+* output token length
+
+For small tactical decisions—such as determining a monster’s movement and attack—the smaller models perform exceptionally well.
+
+Using **gpt-4.1-mini**, a goblin’s turn costs roughly:
+
+**$0.000525 per decision**
+
+That means a typical combat encounter of 30 AI turns would cost roughly:
+
+**$0.01575 (about 1.6 cents).**
+
+Even with dozens of monsters across multiple encounters, the operational cost remains extremely low.
+
+## Recommended Model Strategy
+
+Based on these results, the system now adopts the following model usage strategy:
+
+* **gpt-4.1-mini** — default model for real-time combat decisions
+* **gpt-4.1** — optional higher-reasoning tactical model
+* **gpt-5** — reserved for complex strategic reasoning, encounter planning, or narrative AI
+
+This approach keeps gameplay responsive while maintaining flexibility for more sophisticated AI tasks elsewhere in the system.
+
+## Next Steps
+
+With the core AI turn loop functioning reliably and economically, the next development focus will shift toward expanding gameplay capabilities and further optimizing the AI pipeline.
+
+Upcoming work includes:
+
+* initiative tracking and automated turn order
+* environmental obstacles and line-of-sight rules
+* prompt compression to reduce token usage
+* hybrid AI decision pipelines for sub-second turn latency
+* persistent encounter state and replay logging
+
+The experiment answered the initial question clearly:
+
+**Moving a goblin with AI is not only possible—it’s remarkably cheap.**
