@@ -1,5 +1,3 @@
-# DevLog: How Much Does It Cost to Move a Goblin?
-
 One of the goals of this project is to explore how AI agents can participate in tabletop combat encounters in real time. After implementing the full AI turn pipeline—board state export, backend orchestration, model decision-making, and automatic application of moves—the next question naturally emerged:
 
 **How much does it actually cost to let an AI move a goblin?**
