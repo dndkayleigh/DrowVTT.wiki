@@ -54,6 +54,19 @@ Return ONLY this JSON shape (no prose, no markdown):
 
 <img width="1078" height="365" alt="movement" src="https://github.com/user-attachments/assets/f7f2741a-3a05-43aa-b9de-45d6a8e2ee63" />
 
+### Interpreting the Goblin’s Move
+
+The three models did not produce identical tactical behavior. Instead, **GPT-4.1-mini and GPT-4.1 behaved similarly**, while **GPT-5 produced a clearly different strategy**.
+
+Both **GPT-4.1-mini** and **GPT-4.1** made small positional adjustments (10–15 ft) before firing a **shortbow attack**. These moves represent incremental repositioning while maintaining engagement distance. In practice, the goblin stays relatively close to its starting location and simply attacks from range.
+
+**GPT-5**, however, made a more strategic reposition. It used its **full 30 ft of movement** to relocate to a much safer position on the map before attacking. This behavior suggests a stronger emphasis on **distance management and survivability**, effectively turning the goblin into a kiting ranged attacker rather than a stationary skirmisher.
+
+The difference highlights an important distinction between the models. The smaller models execute a **locally reasonable action** (move slightly, shoot), while the larger model appears to perform **more global spatial reasoning**, identifying a stronger defensive position before attacking.
+
+This suggests that while smaller models are sufficient for fast tactical turns, larger reasoning models may produce **more strategically sophisticated positioning decisions**, albeit at significantly higher latency and cost.
+
+
 ## Benchmark Results
 
 Results for the goblin decision benchmark were as follows:
