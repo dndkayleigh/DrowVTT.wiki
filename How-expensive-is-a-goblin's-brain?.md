@@ -66,6 +66,20 @@ The difference highlights an important distinction between the models. The small
 
 This suggests that while smaller models are sufficient for fast tactical turns, larger reasoning models may produce **more strategically sophisticated positioning decisions**, albeit at significantly higher latency and cost.
 
+### How about a Lich?
+
+<img width="731" height="616" alt="lich" src="https://github.com/user-attachments/assets/f7b05ff9-fe2f-4913-b335-2bf37b906ddb" />
+
+When given control of the Lich, the three models again demonstrated different tactical behavior, along with noticeable differences in token usage, cost, and latency.
+
+**GPT-4.1-mini** took the most conservative action. The Lich simply cast **Ray of Frost**, a cantrip, at the player character. This decision required **1352 input tokens and 47 output tokens (1399 total)** and completed in **~2.6 seconds**. The estimated cost of the turn was **approximately $0.0006**.
+
+**GPT-4.1** made a much more aggressive decision. The model moved the Lich and cast **Power Word Kill**, instantly defeating the player character with a 9th-level spell. This response used **1352 input tokens and 68 output tokens (1420 total)** and took **~4.7 seconds** to complete. The estimated cost was **approximately $0.0032**.
+
+**GPT-5** reached essentially the same tactical conclusion as GPT-4.1—casting **Power Word Kill**—but generated a much longer response describing the action. The turn consumed **1350 input tokens and 1344 output tokens (2694 total)** and required **~27.5 seconds** to complete. Because of the large output, the estimated cost rose to **approximately $0.015**.
+
+Overall, the Lich scenario highlights two important behaviors of the models. First, the larger models tend to make **more decisive, high-impact tactical choices**, while the smaller model selected a safer, lower-level action. Second, the **dominant driver of cost and latency is output token length**, particularly for the largest model. Even with a similar prompt size, GPT-5’s longer output significantly increased both response time and cost compared with the smaller models.
+
 
 ## Benchmark Results
 
