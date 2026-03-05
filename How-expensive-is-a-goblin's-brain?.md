@@ -6,6 +6,52 @@ One of the goals of this project is to explore how AI agents can participate in 
 
 To answer this, a controlled benchmark was run using a simple combat scenario. A single goblin acting against a player character was evaluated across three OpenAI models. The prompt, board state, and statblock were identical for every run. The transmitted payload was approximately **1356 bytes**, corresponding to roughly **556–558 input tokens**.
 
+## Benchmark Prompt
+
+The following prompt was used for all three model evaluations:
+
+```
+SYSTEM: You are the tactical controller for the side specified below in a D&D 5e grid combat.
+You must follow the rules, use legal actions, and play competently.
+If information is missing, make conservative assumptions and state them briefly.
+
+RULES:
+- D&D 5e, grid-based. Each grid cell = 5 ft.
+- Positions are integer cells (x,y), 0-based; x increases right, y increases down.
+- Diagonals cost 5 ft (default).
+- No walls/cover unless specified; do not assume you can Hide unless cover/concealment exists.
+
+AI CONTROLS: Monsters
+ROUND: 1
+TURN: Monster "Goblin A"
+
+MAP:
+- Grid size px (visual): 64
+- Map transform (for reference): offX=0, offY=0, scale=1.00, rotDeg=0.00
+- Blocked cells: []
+- Difficult terrain: []
+
+TOKENS:
+- PC: "Aria" at (1, 1), size 1x1, AC 15, HP 18/18, Speed 30 ft, Notes: none
+- Monster: "Goblin A" at (7, 6), size 1x1, AC 15, HP 7/7, Speed 30 ft, Notes: none
+
+STATBLOCK (current turn token):
+Goblin (5e)
+- Speed 30 ft
+- Actions:
+  - Scimitar: +4 to hit, 5 ft, 1d6+2 slashing
+  - Shortbow: +4 to hit, range 80/320, 1d6+2 piercing
+- Bonus Action: Nimble Escape (Disengage or Hide)
+
+OUTPUT CONTRACT:
+Return ONLY this JSON shape (no prose, no markdown):
+{
+  "moves": [{"token":"Name","to":[x,y]}],
+  "actions": [{"token":"Name","type":"attack|dash|dodge|hide|disengage|other","target":"Name|null","details":"..."}],
+  "end_turn": true
+}
+```
+
 ## Benchmark Results
 
 Results for the goblin decision benchmark were as follows:
