@@ -56,15 +56,18 @@ Return ONLY this JSON shape (no prose, no markdown):
 
 ### Interpreting the Goblin’s Move
 
-The three models did not produce identical tactical behavior. Instead, **GPT-4.1-mini and GPT-4.1 behaved similarly**, while **GPT-5 produced a clearly different strategy**.
+### Goblin Turn Summary
 
-Both **GPT-4.1-mini** and **GPT-4.1** made small positional adjustments (10–15 ft) before firing a **shortbow attack**. These moves represent incremental repositioning while maintaining engagement distance. In practice, the goblin stays relatively close to its starting location and simply attacks from range.
+When controlling the goblin, the three models produced similar combat behavior but differed in movement decisions, token usage, latency, and cost.
 
-**GPT-5**, however, made a more strategic reposition. It used its **full 30 ft of movement** to relocate to a much safer position on the map before attacking. This behavior suggests a stronger emphasis on **distance management and survivability**, effectively turning the goblin into a kiting ranged attacker rather than a stationary skirmisher.
+**GPT-4.1-mini** moved the goblin **15 feet** and then fired a **shortbow attack** at the player character. The response used **558 input tokens and 48 output tokens (606 total)** and completed in **~1.6 seconds**. The estimated cost of the turn was **approximately $0.0003**.
 
-The difference highlights an important distinction between the models. The smaller models execute a **locally reasonable action** (move slightly, shoot), while the larger model appears to perform **more global spatial reasoning**, identifying a stronger defensive position before attacking.
+**GPT-4.1** made a similar decision, moving the goblin **10 feet** before firing a **shortbow attack**. The response used **558 input tokens and 58 output tokens (616 total)** and completed in **~2.5 seconds**. The estimated cost of the turn was **approximately $0.0016**.
 
-This suggests that while smaller models are sufficient for fast tactical turns, larger reasoning models may produce **more strategically sophisticated positioning decisions**, albeit at significantly higher latency and cost.
+**GPT-5** chose a more aggressive repositioning strategy. The goblin used its **full 30 feet of movement** before attacking with the **shortbow**, suggesting a stronger emphasis on positioning and distance management. However, the model generated a much longer response describing the decision. The turn consumed **556 input tokens and 2330 output tokens (2886 total)** and required **~36 seconds** to complete. Because of the extremely large output, the estimated cost rose to **approximately $0.024**.
+
+Overall, the goblin scenario demonstrates that smaller models are capable of producing reasonable tactical decisions with extremely low latency and cost. In contrast, the largest model produced a more elaborate response that significantly increased both response time and cost, despite reaching a broadly similar tactical outcome.
+
 
 ### How about a Lich?
 
@@ -79,55 +82,6 @@ When given control of the Lich, the three models again demonstrated different ta
 **GPT-5** reached essentially the same tactical conclusion as GPT-4.1—casting **Power Word Kill**—but generated a much longer response describing the action. The turn consumed **1350 input tokens and 1344 output tokens (2694 total)** and required **~27.5 seconds** to complete. Because of the large output, the estimated cost rose to **approximately $0.015**.
 
 Overall, the Lich scenario highlights two important behaviors of the models. First, the larger models tend to make **more decisive, high-impact tactical choices**, while the smaller model selected a safer, lower-level action. Second, the **dominant driver of cost and latency is output token length**, particularly for the largest model. Even with a similar prompt size, GPT-5’s longer output significantly increased both response time and cost compared with the smaller models.
-
-
-## Benchmark Results
-
-Results for the goblin decision benchmark were as follows:
-
-* **gpt-4.1-mini**
-
-  * Input tokens: 558
-  * Output tokens: 48
-  * Total tokens: 606
-  * Latency: ~1.6 seconds
-  * Estimated cost:
-
-    * Input cost ≈ $0.000391
-    * Output cost ≈ $0.000134
-    * **Total cost ≈ $0.000525 per goblin turn**
-
-* **gpt-4.1**
-
-  * Input tokens: 558
-  * Output tokens: 58
-  * Total tokens: 616
-  * Latency: ~2.5 seconds
-  * Estimated cost:
-
-    * Input cost ≈ $0.001953
-    * Output cost ≈ $0.000812
-    * **Total cost ≈ $0.002765 per goblin turn**
-
-* **gpt-5**
-
-  * Input tokens: 556
-  * Output tokens: 2330
-  * Total tokens: 2886
-  * Latency: ~36 seconds
-  * Estimated cost:
-
-    * Input cost ≈ $0.001390
-    * Output cost ≈ $0.046600
-    * **Total cost ≈ $0.047990 per goblin turn**
-
-## What Happened?
-
-Two models behaved exactly as expected. Both **gpt-4.1-mini** and **gpt-4.1** produced compact JSON responses describing the goblin’s move, with output lengths under 60 tokens. The latency was low enough that the AI decision felt nearly instantaneous during testing.
-
-The third model, **gpt-5**, behaved very differently. Despite the strict instruction to return only JSON, the model generated **over 2300 output tokens**, dramatically increasing both the response time and the cost of the turn.
-
-The majority of the 36-second latency was spent generating this long response.
 
 ## What This Means for AI-Driven Combat
 
