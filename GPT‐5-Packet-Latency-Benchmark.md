@@ -2,7 +2,7 @@
 
 > A consolidated benchmark summary for GPT-5 packet latency testing in the DrowVTT combat controller.
 
-## Overview
+## What This Benchmark Was Trying To Answer
 
 This benchmark evaluates how different AI turn-packet formats affect GPT-5 response latency in the VTT combat system.
 
@@ -17,7 +17,7 @@ The benchmark compared one full verbose packet against several compact variants 
 
 The result is a mixed but actionable picture: compaction usually helps, but not uniformly. The strongest production default candidate is `compact_moves5`.
 
-## Executive Summary
+## The Main Result In One Screen
 
 - **Best default:** `compact_moves5`
 - **Fastest overall mean latency:** `compact_moves5_attacks6`
@@ -32,7 +32,7 @@ In practice:
 - `full` averaged **47.64s**
 - `compact_summary` averaged **48.51s** and had the worst variance
 
-## Benchmark Design
+## How The Latency Test Was Set Up
 
 | Item | Details |
 |---|---|
@@ -41,7 +41,7 @@ In practice:
 | Test matrix | 6 combat scenarios, 8 packet variants, 3 runs per scenario/variant pair, 144 API calls total |
 | Data artifacts | `backend/benchmark-results/packet-latency-2026-03-28-runs3.summary.json`<br>`backend/benchmark-results/packet-latency-2026-03-28-runs3.overall.csv`<br>`backend/benchmark-results/packet-latency-2026-03-28-runs3.runs.csv`<br>`backend/benchmark-results/packet-latency-2026-03-28-runs3.raw.log` |
 
-## Scenarios
+## Which Combat Scenarios Were Included
 
 | Scenario | Description |
 |---|---|
@@ -52,7 +52,7 @@ In practice:
 | `boss-dragon-vs-party` | Boss-turn scenario with a large statblock and clustered targets. |
 | `aboleth-control-web` | Controller-style scenario with a long statblock and several anchor units. |
 
-## Packet Variants
+## Which Packet Formats Were Compared
 
 | Variant | Definition |
 |---|---|
@@ -65,9 +65,9 @@ In practice:
 | `compact_moves5_summary` | `compact_base` plus move candidates limited to 5 and summarized statblock. |
 | `compact_moves5_attacks6_summary` | `compact_base` plus move candidates limited to 5, attack opportunities limited to 6, and summarized statblock. |
 
-## Overall Results
+## Overall Latency Results Across All Scenarios
 
-### Mean Latency Ranking
+### Mean Latency Ranking By Packet Format
 
 | Rank | Variant | Mean TAT | Median TAT | Stddev | Faster Than `full` |
 |---|---|---:|---:|---:|---:|
@@ -80,111 +80,43 @@ In practice:
 | 7 | `full` | 47.64s | 45.66s | 12.87s | 0% |
 | 8 | `compact_summary` | 48.51s | 39.65s | 24.29s | -1.83% |
 
-### Key Statistical Takeaways
+### What The Main Numbers Say
 
 - `compact_moves5_attacks6` had the best overall mean latency.
 - `compact_moves5` was only about **193 ms** slower on mean TAT.
 - `compact_moves5` had better stability than the fastest variant and a stronger practical case as the default.
 - `compact_summary` had the largest spread by far and the worst tail behavior.
 
-## How To Read “Latency Performer”
+## Which Packet Formats Actually Performed Best
 
-A “latency performer” is a packet variant judged by its response speed and consistency.
+A “latency performer” is just a packet format judged by both response speed and consistency.
 
-For practical use, the variants fall into four groups:
+| Performance group | Variants | Plain-language read |
+|---|---|---|
+| Best overall performers | `compact_moves5_attacks6`, `compact_moves5` | These were the fastest overall and are the only serious default candidates from the original GPT-5 sweep. |
+| Strong but second-tier performers | `compact_moves5_summary`, `compact_attacks6`, `compact_base` | These were clearly better than `full`, but they did not match the top two. |
+| Mixed results | `compact_moves5_attacks6_summary` | This format could look good in some scenarios, but it was not steady enough to trust as a default. |
+| Weak default candidates | `compact_summary`, and sometimes even `full` depending on board shape | `compact_summary` was too volatile overall, and `full` only looked best in a narrow high-congestion case. |
 
-### Top Performers
+## What The Results Mean In Practice
 
-These had the best overall mean latency.
+| Finding | What it means for the system |
+|---|---|
+| Smaller packets usually helped, but not always. | Compaction improved latency overall, but `crowded-ogre-frontline` showed that shrinking the prompt is not automatically a win. |
+| Limiting move choices was the most reliable optimization. | Variants with `moves5` kept showing up near the top, which suggests move pruning mattered more than just compressing text. |
+| Summarized statblocks were risky. | `compact_summary` sometimes won easy boards, but its variance and worst-case latency were bad enough to rule it out as a default. |
+| Board shape changed the winner. | Simple duel and boss-turn boards liked aggressive compaction, while dense melee congestion still favored `full`. |
 
-- `compact_moves5_attacks6`
-- `compact_moves5`
+## Which Default We Should Actually Use
 
-### Strong Performers
+| Role | Variant | Why |
+|---|---|---|
+| Recommended production default | `compact_moves5` | It was almost tied for fastest overall, more stable than the raw winner, and strong across several scenario types. |
+| Fastest raw latency option | `compact_moves5_attacks6` | It had the best mean TAT, but its edge over `compact_moves5` was too small to make it the safer default. |
+| Baseline and fallback | `full` | It still won the dense ogre frontline case, so it remains useful as a comparison point and fallback path. |
+| Default to avoid | `compact_summary` | It was slower than `full` overall and had the worst variance in the benchmark. |
 
-These were clearly faster than `full`, but not the fastest overall.
-
-- `compact_moves5_summary`
-- `compact_attacks6`
-- `compact_base`
-
-### Mixed Performers
-
-These sometimes performed well, but were too inconsistent to recommend as defaults.
-
-- `compact_moves5_attacks6_summary`
-
-### Poor Default Performers
-
-These are not good default choices despite occasional wins.
-
-- `compact_summary`
-- in one important scenario family, `full` also beat most compact alternatives
-
-## Interpretation
-
-### 1. Smaller Packets Usually Help, But Not Always
-
-Most compact variants beat `full` overall, but not in every scenario. The benchmark clearly disproves the idea that shrinking the packet automatically improves latency.
-
-### 2. Move Pruning Was the Most Consistently Useful Optimization
-
-Variants using `moves5` repeatedly landed near the top. That suggests constraining legal move candidates is a stronger optimization than simply compressing text.
-
-### 3. Summarized Statblocks Are High-Risk
-
-`compact_summary` won some simple scenarios, but it also produced the worst overall mean and the highest variance. It is not a reliable production default.
-
-### 4. Scenario Shape Matters
-
-The winning variant changed depending on the board:
-
-- simple duel: aggressive compact forms won
-- ranged spread: summary-heavy variants did well
-- dense melee congestion: `full` won
-- mobile and boss turns: move-pruned compact variants won
-
-## Recommendation
-
-### Best Production Default
-
-- `compact_moves5`
-
-Why:
-
-- nearly tied for fastest overall
-- better stability than the absolute fastest variant
-- strong performance across multiple scenario types
-
-### Fastest Raw Performer
-
-- `compact_moves5_attacks6`
-
-Why not default to it automatically:
-
-- its mean advantage over `compact_moves5` was tiny
-- the practical gain was too small to clearly justify the extra aggression
-
-### Best Baseline / Fallback
-
-- `full`
-
-Why:
-
-- still wins in at least one dense, high-congestion scenario family
-- remains useful as a baseline and fallback path
-
-### Not Recommended As Default
-
-- `compact_summary`
-
-Why:
-
-- slower than `full` overall
-- worst variance
-- poor tail behavior on harder scenarios
-
-## Scenario Gallery
+## Example Scenarios With Post-Action Screenshots
 
 Representative benchmark boards with scenario-specific latency takeaways.
 
@@ -298,24 +230,25 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Archived model summary:** "Aboleth repositions to the east, then uses Enslave on the Air Elemental to turn the heavy hitter against its allies."
 
-## Accuracy Note
+## What The Accuracy Follow-Up Added
 
-A legality-focused accuracy harness was added after the latency benchmark so we could stop using latency as a proxy for quality.
+A legality-focused and reasoning-backed accuracy harness was added after the latency benchmark so we could stop using latency as a proxy for quality.
 
 Repository files:
 
 - `backend/measure-packet-accuracy.mjs`
 - `backend/ai-turn-eval-utils.mjs`
 
-The focused accuracy sweep was interrupted by an OpenAI quota error before full completion, so the accuracy findings are still partial.
+The follow-up accuracy work is now complete enough to compare legality and tactical fidelity against a `gpt-5 + full` reference turn.
 
 What we know so far:
 
-- compact variants did not immediately show worse legal-turn behavior than `full`
-- `full` itself produced at least one illegal turn in the partial sweep
+- `gpt-5 + compact_moves5` remained the strongest compact option when judged against the `gpt-5 + full` reference
+- `gpt-5-mini` and `gpt-5.4-mini` were much faster, but they showed weaker agreement with the `gpt-5 + full` tactical baseline
 - legality should be measured directly rather than inferred from packet size or verbosity
+- Dodge-in-melee cases are now flagged for tactical review instead of being treated as obviously acceptable
 
-## Final Takeaway
+## Final Recommendation
 
 The benchmark supports using `compact_moves5` as the best production default for GPT-5 packet generation.
 
