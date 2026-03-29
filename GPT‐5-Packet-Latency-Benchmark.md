@@ -275,6 +275,10 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Finding:** Small duel scenario. Compact variants were dramatically faster here; the best run class cut average TAT by roughly 17 seconds versus `full`.
 
+**Prompt in plain language:** "You are controlling a goblin in a tiny one-on-one fight. Here is where the goblin and the acolyte are standing, how far the goblin can move, and what actions are legal. Pick one legal turn."
+
+**Response in plain language:** "Return a single goblin turn in JSON: where the goblin moves, whether it attacks or takes another action, and a short explanation for why."
+
 ### `ranged-bandit-crossfire`
 
 ![ranged-bandit-crossfire](scenario-screenshots/ranged-bandit-crossfire.png)
@@ -286,6 +290,10 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 **Runner-up:** `compact_moves5_summary` at **25.84s** average TAT.
 
 **Finding:** Spread-out ranged skirmish. Summarized compact packets performed best here, suggesting lighter token context can help when the board is simple but not crowded.
+
+**Prompt in plain language:** "You are controlling a bandit on a wider battlefield with several combatants spread across lanes. Here are the token positions, legal movement options, and available attack windows. Choose the best legal turn."
+
+**Response in plain language:** "Return one bandit turn in JSON, including movement if needed, an attack or alternate action, and short reasoning tied to the board position."
 
 ### `crowded-ogre-frontline`
 
@@ -299,6 +307,10 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Finding:** Dense melee congestion case. This was the clearest counterexample to “smaller packet is always faster”: `full` was the fastest average performer.
 
+**Prompt in plain language:** "You are controlling an ogre in a cramped melee scrum. Multiple creatures are packed together, occupied spaces matter, and illegal movement is easy to make. Choose a legal and competent turn."
+
+**Response in plain language:** "Return one ogre turn in JSON that respects crowding, movement limits, and melee reach, then explain briefly why that choice makes sense in the pile-up."
+
 ### `air-elemental-flank`
 
 ![air-elemental-flank](scenario-screenshots/air-elemental-flank.png)
@@ -310,6 +322,10 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 **Runner-up:** `compact_moves5_attacks6` at **47.10s** average TAT.
 
 **Finding:** High-mobility flanking board. `compact_moves5` was the best average latency performer here, beating `full` by about 18.7 seconds.
+
+**Prompt in plain language:** "You are controlling an air elemental with strong mobility. Here is the board, the nearby enemies, and the legal moves and attacks. Pick the best legal reposition-and-attack turn."
+
+**Response in plain language:** "Return one air elemental turn in JSON, showing where it moves, whether it attacks, and a short explanation focused on mobility and positioning."
 
 ### `boss-dragon-vs-party`
 
@@ -323,6 +339,10 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Finding:** Boss-turn stress case with a large statblock. `compact_moves5_attacks6` won this scenario on latency, showing that tighter legal move and attack windows can help on heavyweight turns.
 
+**Prompt in plain language:** "You are controlling a dragon on a boss turn. Here is a bigger statblock, the clustered party, and the legal movement and attack choices. Pick one strong legal boss action."
+
+**Response in plain language:** "Return one dragon turn in JSON, including movement if any, the chosen attack or breath option, and a brief explanation of the tactical choice."
+
 ### `aboleth-control-web`
 
 ![aboleth-control-web](scenario-screenshots/aboleth-control-web.png)
@@ -334,6 +354,10 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 **Runner-up:** `compact_summary` at **39.81s** average TAT.
 
 **Finding:** Controller-style scenario with a long statblock. `compact_moves5` was clearly best here, implying move pruning can matter more than extra attack-window detail in control-heavy turns.
+
+**Prompt in plain language:** "You are controlling an aboleth in a control-oriented encounter. Here are the unit positions, legal moves, and the aboleth's attack/control options. Choose a legal turn that pressures the enemy effectively."
+
+**Response in plain language:** "Return one aboleth turn in JSON, including where it moves, whether it attacks or uses a control action, and a short explanation of the tactical intent."
 
 ## Accuracy Note
 
