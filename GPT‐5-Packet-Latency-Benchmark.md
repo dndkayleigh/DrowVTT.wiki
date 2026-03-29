@@ -34,109 +34,36 @@ In practice:
 
 ## Benchmark Design
 
-### Model
-
-- `gpt-5`
-
-### Metric
-
-- Turn-around time (`TAT`) in milliseconds
-- Measured around the `responses.create()` API call
-
-### Test Matrix
-
-- 6 combat scenarios
-- 8 packet variants
-- 3 runs per scenario/variant pair
-- 144 API calls total
-
-### Data Artifacts
-
-The benchmark artifacts live in the repository under:
-
-- `backend/benchmark-results/packet-latency-2026-03-28-runs3.summary.json`
-- `backend/benchmark-results/packet-latency-2026-03-28-runs3.overall.csv`
-- `backend/benchmark-results/packet-latency-2026-03-28-runs3.runs.csv`
-- `backend/benchmark-results/packet-latency-2026-03-28-runs3.raw.log`
+| Item | Details |
+|---|---|
+| Model | `gpt-5` |
+| Metric | Turn-around time (`TAT`) in milliseconds, measured around the `responses.create()` API call |
+| Test matrix | 6 combat scenarios, 8 packet variants, 3 runs per scenario/variant pair, 144 API calls total |
+| Data artifacts | `backend/benchmark-results/packet-latency-2026-03-28-runs3.summary.json`<br>`backend/benchmark-results/packet-latency-2026-03-28-runs3.overall.csv`<br>`backend/benchmark-results/packet-latency-2026-03-28-runs3.runs.csv`<br>`backend/benchmark-results/packet-latency-2026-03-28-runs3.raw.log` |
 
 ## Scenarios
 
-### `duel-goblin-vs-acolyte`
-
-A minimal 1v1 melee case with a short statblock.
-
-### `ranged-bandit-crossfire`
-
-A spread-out ranged skirmish with several 1x1 tokens.
-
-### `crowded-ogre-frontline`
-
-A dense melee board with a large creature and tight occupancy pressure.
-
-### `air-elemental-flank`
-
-A mobile large-creature case with repositioning pressure.
-
-### `boss-dragon-vs-party`
-
-A boss-turn scenario with a large statblock and clustered targets.
-
-### `aboleth-control-web`
-
-A controller-style scenario with a long statblock and several anchor units.
+| Scenario | Description |
+|---|---|
+| `duel-goblin-vs-acolyte` | Minimal 1v1 melee case with a short statblock. |
+| `ranged-bandit-crossfire` | Spread-out ranged skirmish with several 1x1 tokens. |
+| `crowded-ogre-frontline` | Dense melee board with a large creature and tight occupancy pressure. |
+| `air-elemental-flank` | Mobile large-creature case with repositioning pressure. |
+| `boss-dragon-vs-party` | Boss-turn scenario with a large statblock and clustered targets. |
+| `aboleth-control-web` | Controller-style scenario with a long statblock and several anchor units. |
 
 ## Packet Variants
 
-### `full`
-
-The full verbose packet.
-
-Includes:
-
-- full rules section
-- full token descriptions
-- occupied-space listing
-- full active-token statblock
-
-This is the baseline variant.
-
-### `compact_base`
-
-A shorter packet that compresses board and token information while keeping compact legal guidance.
-
-### `compact_moves5`
-
-Compact packet with legal move candidates limited to 5.
-
-### `compact_attacks6`
-
-Compact packet with legal attack opportunities limited to 6.
-
-### `compact_summary`
-
-Compact packet using a summarized active-token statblock instead of the full statblock.
-
-### `compact_moves5_attacks6`
-
-Compact packet with:
-
-- move candidates limited to 5
-- attack opportunities limited to 6
-
-### `compact_moves5_summary`
-
-Compact packet with:
-
-- move candidates limited to 5
-- summarized statblock
-
-### `compact_moves5_attacks6_summary`
-
-Compact packet with:
-
-- move candidates limited to 5
-- attack opportunities limited to 6
-- summarized statblock
+| Variant | Definition |
+|---|---|
+| `full` | Baseline verbose packet with full rules text, full token descriptions, occupied-space listing, and full active-token statblock. |
+| `compact_base` | Shorter packet that compresses board and token information while keeping compact legal guidance. |
+| `compact_moves5` | `compact_base` plus legal move candidates limited to 5. |
+| `compact_attacks6` | `compact_base` plus legal attack opportunities limited to 6. |
+| `compact_summary` | `compact_base` plus summarized active-token statblock instead of the full statblock. |
+| `compact_moves5_attacks6` | `compact_base` plus move candidates limited to 5 and attack opportunities limited to 6. |
+| `compact_moves5_summary` | `compact_base` plus move candidates limited to 5 and summarized statblock. |
+| `compact_moves5_attacks6_summary` | `compact_base` plus move candidates limited to 5, attack opportunities limited to 6, and summarized statblock. |
 
 ## Overall Results
 
