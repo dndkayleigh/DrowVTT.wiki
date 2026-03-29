@@ -277,7 +277,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling a goblin in a tiny one-on-one fight. Here is where the goblin and the acolyte are standing, how far the goblin can move, and what actions are legal. Pick one legal turn."
 
-**Response in plain language:** "Return a single goblin turn in JSON: where the goblin moves, whether it attacks or takes another action, and a short explanation for why."
+**What happened in the archived turn:** "The goblin held position at (4,4) and took the Dodge action because the compact legal windows presented no valid attack this turn."
+
+**Archived model summary:** "Goblin holds position and Dodges, since no legal attack windows are available while adjacent to the Acolyte."
 
 ### `ranged-bandit-crossfire`
 
@@ -293,7 +295,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling a bandit on a wider battlefield with several combatants spread across lanes. Here are the token positions, legal movement options, and available attack windows. Choose the best legal turn."
 
-**Response in plain language:** "Return one bandit turn in JSON, including movement if needed, an attack or alternate action, and short reasoning tied to the board position."
+**What happened in the archived turn:** "The bandit moved along the diagonal lane to (6,6), setting up pressure on the Acolyte, then took Dodge because no legal attack windows were available from the listed compact options."
+
+**Archived model summary:** "Bandit repositions to (6,6) to threaten the Acolyte next round and takes the Dodge action to stay safe, since no legal attacks are available from the listed moves."
 
 ### `crowded-ogre-frontline`
 
@@ -309,7 +313,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling an ogre in a cramped melee scrum. Multiple creatures are packed together, occupied spaces matter, and illegal movement is easy to make. Choose a legal and competent turn."
 
-**Response in plain language:** "Return one ogre turn in JSON that respects crowding, movement limits, and melee reach, then explain briefly why that choice makes sense in the pile-up."
+**What happened in the archived turn:** "The ogre advanced to (7,4), pushing into the back line, then swung its greatclub at the Acolyte for a legal melee attack."
+
+**Archived model summary:** "The ogre lumbers right, skirting the knight, then crashes its greatclub toward the acolyte, planting itself amid the melee to threaten the backline."
 
 ### `air-elemental-flank`
 
@@ -325,7 +331,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling an air elemental with strong mobility. Here is the board, the nearby enemies, and the legal moves and attacks. Pick the best legal reposition-and-attack turn."
 
-**Response in plain language:** "Return one air elemental turn in JSON, showing where it moves, whether it attacks, and a short explanation focused on mobility and positioning."
+**What happened in the archived turn:** "The air elemental repositioned diagonally to (7,5) to pressure multiple enemies, then took Dodge because no legal attack windows were available from the listed compact moves."
+
+**Archived model summary:** "Air Elemental repositions diagonally to pressure the Knight and Acolyte, but no legal attack windows are available this turn, so it takes the Dodge action."
 
 ### `boss-dragon-vs-party`
 
@@ -341,7 +349,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling a dragon on a boss turn. Here is a bigger statblock, the clustered party, and the legal movement and attack choices. Pick one strong legal boss action."
 
-**Response in plain language:** "Return one dragon turn in JSON, including movement if any, the chosen attack or breath option, and a brief explanation of the tactical choice."
+**What happened in the archived turn:** "The dragon moved left to (6,4) and used Fire Breath in a west-facing cone to catch the Knight, Acolyte, Bandit, and Ogre Ally in one area attack."
+
+**Archived model summary:** "The Adult Red Dragon lumbers left to (6,4) and unleashes its Fire Breath in a 60-ft cone to the west, engulfing the Knight, Acolyte, Bandit, and Ogre Ally."
 
 ### `aboleth-control-web`
 
@@ -357,7 +367,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling an aboleth in a control-oriented encounter. Here are the unit positions, legal moves, and the aboleth's attack/control options. Choose a legal turn that pressures the enemy effectively."
 
-**Response in plain language:** "Return one aboleth turn in JSON, including where it moves, whether it attacks or uses a control action, and a short explanation of the tactical intent."
+**What happened in the archived turn:** "The aboleth slid east to (10,6) and then used Enslave on the Air Elemental to turn the most dangerous mobile threat into a control target."
+
+**Archived model summary:** "Aboleth repositions to the east, then uses Enslave on the Air Elemental to turn the heavy hitter against its allies."
 
 ## Accuracy Note
 
