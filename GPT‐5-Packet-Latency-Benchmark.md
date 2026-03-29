@@ -116,6 +116,22 @@ A “latency performer” is just a packet format judged by both response speed 
 | Baseline and fallback | `full` | It still won the dense ogre frontline case, so it remains useful as a comparison point and fallback path. |
 | Default to avoid | `compact_summary` | It was slower than `full` overall and had the worst variance in the benchmark. |
 
+## What Changed When We Tested Smaller GPT-5 Models
+
+After the original GPT-5 packet sweep, a second latency sweep compared the three most relevant packet formats across `gpt-5`, `gpt-5-mini`, and `gpt-5.4-mini`.
+
+| Model | Best packet format | Mean TAT | Readout |
+|---|---|---:|---|
+| `gpt-5` | `compact_moves5` | 37.80s | Best large-model latency result while keeping the stronger tactical baseline. |
+| `gpt-5-mini` | `compact_moves5` | 23.70s | Much faster than `gpt-5`, but packet choice mattered less and accuracy dropped off. |
+| `gpt-5.4-mini` | `compact_moves5` | 1.55s | By far the fastest result in the entire sweep and the clearest speed-mode candidate. |
+
+| Model-level finding | What it means |
+|---|---|
+| `compact_moves5` remained the best default packet across all tested GPT-5-family models. | The move-pruned packet generalizes better than the more aggressive packet shapes. |
+| `gpt-5.4-mini` was dramatically faster than the larger models. | If responsiveness is the top priority, this is the leading speed candidate. |
+| `gpt-5-mini` improved latency, but not enough to clearly replace either `gpt-5` or `gpt-5.4-mini`. | It currently looks like a middle ground without a strong enough accuracy case. |
+
 ## Example Scenarios With Post-Action Screenshots
 
 Representative benchmark boards with scenario-specific latency takeaways.
@@ -248,15 +264,20 @@ What we know so far:
 - legality should be measured directly rather than inferred from packet size or verbosity
 - Dodge-in-melee cases are now flagged for tactical review instead of being treated as obviously acceptable
 
+| Accuracy comparison | What happened |
+|---|---|
+| `gpt-5 + compact_moves5` | Stayed legal across the completed sweep and matched the `gpt-5 + full` reference best. |
+| `gpt-5-mini + compact_moves5` | Stayed legal, but the reasoning judge rejected it in most scenarios. |
+| `gpt-5.4-mini + compact_moves5` | Stayed legal and extremely fast, but aligned poorly with the `gpt-5 + full` tactical reference. |
+
 ## Final Recommendation
 
-The benchmark supports using `compact_moves5` as the best production default for GPT-5 packet generation.
+The benchmark now points to two different “best” choices depending on what you value more.
 
-It is:
-
-- substantially faster than `full`
-- effectively tied with the fastest mean-latency variant
-- more stable than more aggressive compact strategies
-- less risky than summary-heavy approaches
+| If you want... | Use this | Why |
+|---|---|---|
+| Best tactical confidence | `gpt-5 + compact_moves5` | It stayed closest to the `gpt-5 + full` reference while still giving a meaningful latency improvement over `full`. |
+| Best latency | `gpt-5.4-mini + compact_moves5` | It was the fastest result by a wide margin, but it behaves more like a speed mode than a tactical replacement for the larger model. |
+| Best fallback | `gpt-5 + full` | It remains the most conservative reference path when packet compaction or smaller models look suspicious. |
 
 `compact_moves5_attacks6` remains the raw speed leader. `compact_moves5` remains the better default choice for production.
