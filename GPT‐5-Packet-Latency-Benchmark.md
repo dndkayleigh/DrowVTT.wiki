@@ -15,6 +15,11 @@ The benchmark compared one full verbose packet against several compact variants 
 - limit legal attack windows
 - summarize the active token statblock
 
+When names like `moves5` or `attacks6` appear below, those limits are not chosen by the model itself. The app first computes legal options from the board state, then trims what it sends in the prompt:
+
+- `moves5` means the prompt includes only the 5 strongest legal move destinations the app found for the active creature
+- `attacks6` means the prompt includes up to 6 legal attack windows the app found from those candidate positions
+
 The result is a mixed but actionable picture: compaction usually helps, but not uniformly. The strongest production default candidate is `compact_moves5`.
 
 ## The Main Result In One Screen
@@ -58,12 +63,12 @@ In practice:
 |---|---|
 | `full` | Baseline verbose packet with full rules text, full token descriptions, occupied-space listing, and full active-token statblock. |
 | `compact_base` | Shorter packet that compresses board and token information while keeping compact legal guidance. |
-| `compact_moves5` | `compact_base` plus legal move candidates limited to 5. |
-| `compact_attacks6` | `compact_base` plus legal attack opportunities limited to 6. |
+| `compact_moves5` | `compact_base` plus only the top 5 legal move destinations precomputed by the app before the model sees the prompt. |
+| `compact_attacks6` | `compact_base` plus up to 6 legal attack windows precomputed by the app before the model sees the prompt. |
 | `compact_summary` | `compact_base` plus summarized active-token statblock instead of the full statblock. |
-| `compact_moves5_attacks6` | `compact_base` plus move candidates limited to 5 and attack opportunities limited to 6. |
-| `compact_moves5_summary` | `compact_base` plus move candidates limited to 5 and summarized statblock. |
-| `compact_moves5_attacks6_summary` | `compact_base` plus move candidates limited to 5, attack opportunities limited to 6, and summarized statblock. |
+| `compact_moves5_attacks6` | `compact_base` plus the top 5 legal move destinations and up to 6 legal attack windows, both precomputed by the app. |
+| `compact_moves5_summary` | `compact_base` plus the top 5 legal move destinations and a summarized statblock. |
+| `compact_moves5_attacks6_summary` | `compact_base` plus the top 5 legal move destinations, up to 6 legal attack windows, and a summarized statblock. |
 
 ## Overall Latency Results Across All Scenarios
 
