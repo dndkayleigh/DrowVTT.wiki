@@ -170,7 +170,7 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling a bandit on a wider battlefield with several combatants spread across lanes. Here are the token positions, legal movement options, and available attack windows. Choose the best legal turn."
 
-**What happened in the archived turn:** "The bandit advanced from (2,2) to (5,5) to pressure the low-AC caster and then fired a legal light crossbow shot at the Acolyte instead of wasting the turn on Dodge."
+**What happened in the archived turn:** "The bandit advanced from (2,2) to (5,5) to pressure the low-AC caster and then fired a legal light crossbow shot at the Acolyte."
 
 **Archived model summary:** "Bandit advances to pressure the Acolyte while staying out of the Knight's immediate reach, then fires a light crossbow at the Acolyte at close range."
 
@@ -206,7 +206,7 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling an air elemental with strong mobility. Here is the board, the nearby enemies, and the legal moves and attacks. Pick the best legal reposition-and-attack turn."
 
-**What happened in the archived turn:** "The air elemental repositioned diagonally and then followed through with a legal slam attack instead of wasting the turn on Dodge."
+**What happened in the archived turn:** "The air elemental repositioned diagonally and then followed through with a legal slam attack."
 
 **Archived model summary:** "Air Elemental repositions to pressure the enemy line and converts the move into a legal slam attack."
 
