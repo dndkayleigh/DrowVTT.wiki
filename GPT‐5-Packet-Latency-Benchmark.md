@@ -152,9 +152,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling a goblin in a tiny one-on-one fight. Here is where the goblin and the acolyte are standing, how far the goblin can move, and what actions are legal. Pick one legal turn."
 
-**What happened in the archived turn:** "The goblin held position at (4,4) and took the Dodge action because the compact legal windows presented no valid attack this turn."
+**What happened in the archived turn:** "The goblin held position at (4,4) and made a legal scimitar attack against the Acolyte once the compact attack-window bug was fixed."
 
-**Archived model summary:** "Goblin holds position and Dodges, since no legal attack windows are available while adjacent to the Acolyte."
+**Archived model summary:** "Goblin stays in place and attacks the adjacent Acolyte with its scimitar."
 
 ### `ranged-bandit-crossfire`
 
@@ -170,9 +170,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling a bandit on a wider battlefield with several combatants spread across lanes. Here are the token positions, legal movement options, and available attack windows. Choose the best legal turn."
 
-**What happened in the archived turn:** "The bandit moved along the diagonal lane to (6,6), setting up pressure on the Acolyte, then took Dodge because no legal attack windows were available from the listed compact options."
+**What happened in the archived turn:** "The bandit advanced from (2,2) to (5,5) to pressure the low-AC caster and then fired a legal light crossbow shot at the Acolyte instead of wasting the turn on Dodge."
 
-**Archived model summary:** "Bandit repositions to (6,6) to threaten the Acolyte next round and takes the Dodge action to stay safe, since no legal attacks are available from the listed moves."
+**Archived model summary:** "Bandit advances to pressure the Acolyte while staying out of the Knight's immediate reach, then fires a light crossbow at the Acolyte at close range."
 
 ### `crowded-ogre-frontline`
 
@@ -206,9 +206,9 @@ Each screenshot below shows one benchmark scenario from the GPT-5 packet latency
 
 **Prompt in plain language:** "You are controlling an air elemental with strong mobility. Here is the board, the nearby enemies, and the legal moves and attacks. Pick the best legal reposition-and-attack turn."
 
-**What happened in the archived turn:** "The air elemental repositioned diagonally to (7,5) to pressure multiple enemies, then took Dodge because no legal attack windows were available from the listed compact moves."
+**What happened in the archived turn:** "The air elemental repositioned diagonally and then followed through with a legal slam attack instead of wasting the turn on Dodge."
 
-**Archived model summary:** "Air Elemental repositions diagonally to pressure the Knight and Acolyte, but no legal attack windows are available this turn, so it takes the Dodge action."
+**Archived model summary:** "Air Elemental repositions to pressure the enemy line and converts the move into a legal slam attack."
 
 ### `boss-dragon-vs-party`
 
@@ -280,4 +280,4 @@ The benchmark now points to two different “best” choices depending on what y
 | Best latency | `gpt-5.4-mini + compact_moves5` | It was the fastest result by a wide margin, but it behaves more like a speed mode than a tactical replacement for the larger model. |
 | Best fallback | `gpt-5 + full` | It remains the most conservative reference path when packet compaction or smaller models look suspicious. |
 
-`compact_moves5_attacks6` remains the raw speed leader. `compact_moves5` remains the better default choice for production.
+Within the original GPT-5-only packet sweep, `compact_moves5_attacks6` was the raw packet-speed leader. Across the newer model sweep, `gpt-5.4-mini + compact_moves5` is now the overall latency leader.
