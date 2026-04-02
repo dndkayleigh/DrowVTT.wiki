@@ -4,7 +4,7 @@ This wiki is organized by purpose so the top-level page list stays readable.
 
 ## Getting Started
 
-- [[Getting-Started-Tutorial|Tutorial]]
+- [Tutorial](Getting-Started-Tutorial)
 - `Quick Start`
 - `FAQ`
 
@@ -17,13 +17,13 @@ This wiki is organized by purpose so the top-level page list stays readable.
 
 ## Benchmarks
 
-- [[Benchmarks-GPT-5-Packet-Latency-Benchmark|GPT-5 Packet Latency Benchmark]]
-- [[Benchmarks-How-Expensive-Is-a-Goblins-Brain|How Expensive Is a Goblin's Brain?]]
+- [GPT-5 Packet Latency Benchmark](Benchmarks-GPT-5-Packet-Latency-Benchmark)
+- [How Expensive Is a Goblin's Brain?](Benchmarks-How-Expensive-Is-a-Goblins-Brain)
 
 ## Devlog
 
-- [[Devlog-2026-03-30-GPT-5-Cost-and-Speed-Notes|2026-03-30 GPT-5 Cost and Speed Notes]]
-- [[Devlog-Improving-Performance-of-Calls-to-the-OpenAI-API|Improving Performance of Calls to the OpenAI API]]
+- [2026-03-30 GPT-5 Cost and Speed Notes](Devlog-2026-03-30-GPT-5-Cost-and-Speed-Notes)
+- [Improving Performance of Calls to the OpenAI API](Devlog-Improving-Performance-of-Calls-to-the-OpenAI-API)
 
 ## Media
 
