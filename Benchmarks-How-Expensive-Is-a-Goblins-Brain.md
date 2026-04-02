@@ -1,4 +1,4 @@
-> Historical note: this page reflects an older `gpt-4.1` / `gpt-4.1-mini` benchmark snapshot. For the current GPT-5-family cost and speed picture, see [[2026-03-30-GPT-5-Cost-and-Speed-Notes]].
+> Historical note: this page reflects an older `gpt-4.1` / `gpt-4.1-mini` benchmark snapshot. For the current GPT-5-family cost and speed picture, see [[Devlog-2026-03-30-GPT-5-Cost-and-Speed-Notes|2026-03-30 GPT-5 Cost and Speed Notes]].
 
 One of the goals of this project is to explore how AI agents can participate in tabletop combat encounters in real time. After implementing the full AI turn pipeline—board state export, backend orchestration, model decision-making, and automatic application of moves—the next question naturally emerged:
 
